@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="tracker.css" />
+  </head>
+  <body>
+    <div>
+      <div id="firstSection">
+        <div class="sectionDiv">
+          <h1>Score Tracker</h1>
+          <img
+            id="cricket_logo"
+            src="utils/cricket_logo.png"
+            alt="cricket logo"
+          />
+        </div>
+        <div>
+          <div class="sectionDiv">
+            <h3>Team A's name:</h3>
+            <input type="text" id="teamANameInput" value="India" />
+          </div>
+          <div class="sectionDiv">
+            <h3>Team B's name:</h3>
+            <input type="text" id="teamBNameInput" value="Pakistan" />
+          </div>
+        </div>
+        <div class="sectionDiv">
+          <h3>Team A chooses to:</h3>
+          <input type="radio" id="Bat" name="batOrBall" value="Bat" checked />
+          <label for="Bat">Bat</label>
+          <input type="radio" id="Ball" name="batOrBall" value="Ball" />
+          <label for="Ball">Ball</label>
+        </div>
+        <div class="sectionDiv">
+          <h3>Number of overs:</h3>
+          <input
+            type="number"
+            min="0"
+            onkeypress="
+              return (
+                (event.charCode != 8 && event.charCode == 0) ||
+                (event.charCode >= 48 && event.charCode <= 57)
+              );
+            "
+            id="numberOfOvers"
+            value="2"
+          />
+        </div>
+        <div class="sectionDiv">
+          <h3>Number of wickets:</h3>
+          <input
+            type="number"
+            min="0"
+            onkeypress="
+              return (
+                (event.charCode != 8 && event.charCode == 0) ||
+                (event.charCode >= 48 && event.charCode <= 57)
+              );
+            "
+            id="numberOfWickets"
+            value="2"
+          />
+        </div>
+        <div class="sectionDiv">
+          <h3>0 runs for wide and noball</h3>
+          <input type="radio" id="noExtraRuns" />
+          <label for="extraRuns">Yes</label>
+        </div>
+        <button onclick="handleHomeClick(event)">Next</button>
+      </div>
+      <div id="mainSection" class="hideSection">
+        <div id="scoreCard">
+          <h3 id="currentScore"></h3>
+        </div>
+        <div id="currentOvers" class="sectionDiv">
+          <h3 id="currentOvers"></h3>
+        </div>
+        <div class="sectionDiv">
+          <h3 id="target"></h3>
+        </div>
+        <div>
+          <h3>Over breakdown</h3>
+          <div id="scoreArray"></div>
+        </div>
+        <div>
+          <h3>Runs pannel</h3>
+          <div id="scorePanel">
+            <img
+              src="utils/+0.png"
+              alt="0runs"
+              class="scoreImages"
+              onclick="handleClickOnZero()"
+            />
+            <img
+              src="utils/+1.png"
+              alt="1run"
+              class="scoreImages"
+              onclick="handleClickOnOne()"
+            />
+            <img
+              src="utils/+2.png"
+              alt="2run"
+              class="scoreImages"
+              onclick="handleClickOnTwo()"
+            />
+            <img
+              src="utils/+3.png"
+              alt="3run"
+              class="scoreImages"
+              onclick="handleClickOnThree()"
+            />
+            <img
+              src="utils/+4.png"
+              alt="4run"
+              class="scoreImages"
+              onclick="handleClickOnFour()"
+            />
+            <img
+              src="utils/+6.png"
+              alt="6run"
+              class="scoreImages"
+              onclick="handleClickOnSix()"
+            />
+            <img
+              src="utils/W.png"
+              alt="wicket"
+              class="scoreImages"
+              onclick="handleWicket()"
+            />
+            <img
+              src="utils/WI.png"
+              alt="wide"
+              class="scoreImages"
+              onclick="handleWide()"
+            />
+            <img
+              src="utils/NO.png"
+              alt="no"
+              class="scoreImages"
+              onclick="handleNo()"
+            />
+          </div>
+        </div>
+      </div>
+      <h3 id="inningsOver">
+
+      </h3>
+    </div>
+    <script src="tracker.js"></script>
+  </body>
+</html>

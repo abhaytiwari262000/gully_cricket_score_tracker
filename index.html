@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div>
+      <div class="sectionDiv">
+        <h1>Score Tracker</h1>
+        <img
+          id="cricket_logo"
+          src="utils/cricket_logo.png"
+          alt="cricket logo"
+        />
+      </div>
+      <div>
+        <div class="sectionDiv">
+          <h3>Team A's name:</h3>
+          <input type="text" id="teamANameInput" value="India" />
+        </div>
+        <div class="sectionDiv">
+          <h3>Team B's name:</h3>
+          <input type="text" id="teamBNameInput" value="Pakistan" />
+        </div>
+      </div>
+      <div class="sectionDiv">
+        <h3>Team A chooses to:</h3>
+        <input type="radio" id="Bat" name="batOrBall" value="Bat" />
+        <label for="Bat">Bat</label>
+        <input type="radio" id="Ball" name="batOrBall" value="Ball" />
+        <label for="Ball">Ball</label>
+      </div>
+      <div class="sectionDiv">
+        <h3>Number of overs:</h3>
+        <input
+          type="number"
+          min="0"
+          onkeypress="
+            return (
+              (event.charCode != 8 && event.charCode == 0) ||
+              (event.charCode >= 48 && event.charCode <= 57)
+            );
+          "
+          id="numberOfOvers"
+          value="5"
+        />
+      </div>
+      <div class="sectionDiv">
+        <h3>0 runs for wide and noball</h3>
+        <input type="radio" id="extraRuns">
+        <label for="extraRuns">Yes</label>
+      </div>
+      <button onclick="handleHomeClick(event)">Next</button>
+    </div>
+    <script src="index.js"></script>
+  </body>
+</html>

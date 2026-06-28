@@ -1,0 +1,35 @@
+#cricket_logo{
+    width: 50px;
+    
+}
+
+#scoreCard{
+    display: flex;
+    gap: 90px;
+}
+.sectionDiv{
+    display: flex;
+    gap: 10px;
+}
+
+.scoreImages{
+    width: 100px;
+    height: 100px;
+}
+
+#scorePanel{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.sectionDiv{
+display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.hideSection{
+    display: none;
+}
+
